@@ -1,0 +1,91 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>IPL Score Predictor</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body>
+    <div class="container">
+        <header>
+            <h1>IPL Score Predictor</h1>
+        </header>
+        
+        <main>
+            <form id="prediction-form" class="prediction-form">
+                <div class="form-group">
+                    <label for="venue">Venue</label>
+                    <select id="venue" name="venue" required>
+                        <option value="" disabled selected>Select a Venue</option>
+                        {% for venue in venue_list %}
+                        <option value="{{ venue }}">{{ venue }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bat_team">Batting Team</label>
+                    <select name="bat_team" id="bat_team" required>
+                        <option value="" disabled selected>Select Batting Team</option>
+                        {% for team in batting_team_list %}
+                        <option value="{{ team }}">{{ team }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="bowl_team">Bowling Team</label>
+                    <select name="bowl_team" id="bowl_team" required>
+                        <option value="" disabled selected>Select Bowling Team</option>
+                        {% for team in bowling_team_list %}
+                        <option value="{{ team }}">{{ team }}</option>
+                        {% endfor %}
+                    </select>
+                </div>
+                
+                <div class="form-group">
+                    <label for="runs">Current Runs</label>
+                    <input type="number" id="runs" name="runs" min="0" placeholder="49" value="49" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="wickets">Wickets Down</label>
+                    <input type="number" id="wickets" name="wickets" min="0" max="10" placeholder="3" value="3" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="overs">Overs Bowled</label>
+                    <input type="number" id="overs" name="overs" min="0.1" max="20" step="0.1" placeholder="10" value="10" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="runs_last_5">Runs in Last 5 Overs</label>
+                    <input type="number" id="runs_last_5" name="runs_last_5" min="0" placeholder="15" value="15" required>
+                </div>
+                
+                <div class="form-group">
+                    <label for="wickets_last_5">Wickets in Last 5 Overs</label>
+                    <input type="number" id="wickets_last_5" name="wickets_last_5" min="0" max="10" placeholder="2" value="2" required>
+                </div>
+                
+                <button type="submit" class="predict-btn">
+                    Predict Score
+                </button>
+            </form>
+            
+            <div id="prediction-result" class="prediction-result" style="display: none;">
+                <h2>Predicted Final Score</h2>
+                <div class="score" id="predicted-score">0</div>
+            </div>
+            
+            <div id="error-message" class="error-message" style="display: none;">
+                <p id="error-text"></p>
+            </div>
+        </main>
+    </div>
+    
+    <script src="{{ url_for('static', filename='script.js') }}"></script>
+</body>
+</html>
